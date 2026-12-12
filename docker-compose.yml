@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    container_name: pass_gen_app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db_cache
+  db_cache:
+    image: redis:7-alpine
+    container_name: pass_gen_redis
